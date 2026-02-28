@@ -1,0 +1,502 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ===== MOBILE RESPONSIVE OVERRIDES ===== */
+/* Inlined directly into index.css to guarantee production builds include them. */
+/* The separate @import './mobile.css' was not being resolved in the published build. */
+
+@media (max-width: 768px) {
+
+  /* ============================================
+     HERO SECTION
+     ============================================ */
+  .mobile-hero {
+    overflow: hidden !important;
+  }
+
+  /* NUCLEAR: constrain ALL hero children to parent width.
+     This catches w-[807px], w-[723px] and any other hardcoded width. */
+  .mobile-hero * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-hero > div {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  .mobile-hero > div > div:last-child {
+    position: relative !important;
+    height: auto !important;
+    min-height: calc(100svh - 64px) !important;
+    left: auto !important;
+    top: auto !important;
+    translate: none !important;
+    transform: none !important;
+    width: 100% !important;
+    padding: 24px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .mobile-hero > div > div:last-child > div {
+    flex: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+
+  .mobile-hero > div > div:last-child > div > div:first-child {
+    flex: none !important;
+    min-height: auto !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .mobile-hero > div > div:last-child > div > div:first-child > div:first-child {
+    display: none !important;
+  }
+
+  .mobile-hero > div > div:last-child > div > div:first-child > div:nth-child(2) {
+    flex: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  .mobile-hero > div > div:last-child > div > div:first-child > div:nth-child(3) {
+    display: none !important;
+  }
+
+  .mobile-hero > div > div:last-child > div > div:last-child {
+    display: none !important;
+  }
+
+  .mobile-hero [data-name="Card"] {
+    width: 100% !important;
+    overflow: visible !important;
+    padding: clamp(12px, 4vw, 24px) !important;
+  }
+
+  .mobile-hero .overflow-clip:not([data-name="Background"]) {
+    overflow: visible !important;
+  }
+
+  .mobile-hero [data-name="Background"] {
+    overflow: hidden !important;
+    max-width: none !important;
+  }
+
+  .mobile-hero [data-name="Background"] img {
+    max-width: none !important;
+  }
+
+  .mobile-hero .size-full:not([data-name="Background"]) {
+    height: auto !important;
+  }
+
+  .mobile-hero .font-black {
+    font-size: clamp(26px, 7.5vw, 38px) !important;
+    letter-spacing: clamp(1px, 0.4vw, 2px) !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .mobile-hero .font-black p {
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .mobile-hero .font-black ~ [data-name="Card"] p {
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    font-size: clamp(13px, 3.8vw, 16px) !important;
+  }
+
+  .mobile-hero .items-start {
+    align-items: center !important;
+  }
+
+  .mobile-hero .shrink-0 {
+    flex-shrink: 1 !important;
+  }
+
+  /* ============================================
+     PROCESS SECTION
+     ============================================ */
+
+  .mobile-process > div {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  .mobile-process > div > div {
+    flex-direction: column !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-process > div > div > div {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-process [data-name="Background"] {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-process [data-name="Background"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .mobile-process .px-\[56px\] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mobile-process .py-\[64px\] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .mobile-process .gap-\[32px\] {
+    flex-direction: column !important;
+  }
+
+  .mobile-process .size-full:not([data-name="Background"]) {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-process .flex.flex-col.items-start.justify-between {
+    display: none !important;
+  }
+
+  .mobile-process .gap-\[24px\] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+  }
+
+  .mobile-process .h-full {
+    height: auto !important;
+  }
+
+  .mobile-process .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .mobile-process .min-h-px {
+    min-height: auto !important;
+  }
+
+  .mobile-process .h-\[772px\] {
+    height: auto !important;
+  }
+
+  .mobile-process .w-\[408px\] {
+    width: 100% !important;
+  }
+
+  .mobile-process [data-name^="Card"] {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .mobile-process [data-name="Imagenes de careds"] {
+    width: 100% !important;
+    height: 220px !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-process .h-\[412px\] {
+    height: 220px !important;
+  }
+
+  .mobile-process [data-name="Imagenes de careds"] > div:first-child {
+    width: 100% !important;
+    height: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+    translate: none !important;
+    transform: none !important;
+  }
+
+  .mobile-process .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  .mobile-process .w-\[408px\].absolute {
+    width: 100% !important;
+  }
+
+  /* ============================================
+     SERVICES SECTION
+     ============================================ */
+
+  .mobile-services > div {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  .mobile-services > div > div {
+    flex-direction: column !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-services > div > div > div {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-services [data-name="Background"] {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-services [data-name="Background"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .mobile-services .px-\[56px\] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mobile-services .py-\[64px\] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .mobile-services .gap-\[32px\] {
+    flex-direction: column !important;
+  }
+
+  .mobile-services .size-full:not([data-name="Background"]) {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .mobile-services .flex.flex-col.items-start.justify-between {
+    display: none !important;
+  }
+
+  .mobile-services .h-full {
+    height: auto !important;
+  }
+
+  .mobile-services .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .mobile-services .min-h-px {
+    min-height: auto !important;
+  }
+
+  .mobile-services .w-\[1280px\] {
+    width: 100% !important;
+  }
+
+  .mobile-services .gap-\[16px\] {
+    flex-direction: column !important;
+  }
+
+  .mobile-services [data-name="Card"] {
+    width: 100% !important;
+    flex: none !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .mobile-services [data-name="Card"] > div {
+    overflow: hidden !important;
+    height: auto !important;
+  }
+
+  .mobile-services .text-\[32px\] {
+    font-size: 20px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .mobile-services .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  /* ============================================
+     CONTACT SECTION
+     ============================================ */
+
+  .contact-info-wrapper .h-full {
+    height: auto !important;
+  }
+
+  .contact-info-wrapper .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .contact-info-wrapper .min-h-px {
+    min-height: auto !important;
+  }
+
+  .contact-info-wrapper .size-full {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .contact-info-wrapper .overflow-clip {
+    overflow: visible !important;
+  }
+
+  .contact-info-wrapper .w-\[622px\] {
+    width: 100% !important;
+  }
+
+  .contact-info-wrapper .text-\[32px\] {
+    font-size: 22px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .contact-info-wrapper .text-\[20px\] {
+    font-size: 16px !important;
+  }
+
+  .contact-info-wrapper .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  .contact-info-wrapper .gap-\[32px\].items-start {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* ============================================
+     FOOTER SECTION
+     ============================================ */
+
+  .mobile-footer > div {
+    height: auto !important;
+    min-height: 180px !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-footer > div > div {
+    height: auto !important;
+    min-height: 180px !important;
+  }
+
+  .mobile-footer > div > div > div {
+    height: auto !important;
+    min-height: 180px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mobile-footer .overflow-clip {
+    overflow: hidden !important;
+  }
+
+  .mobile-footer .w-\[1440px\] {
+    width: 100% !important;
+    height: 120px !important;
+  }
+
+  .mobile-footer .w-\[1345px\] {
+    width: 100% !important;
+    translate: none !important;
+  }
+
+  .mobile-footer .h-\[351px\] {
+    height: 80px !important;
+  }
+
+  .mobile-footer .h-\[425px\]:not(.mobile-footer > div) {
+    height: 120px !important;
+  }
+
+  .mobile-footer [data-name="Head"] {
+    position: relative !important;
+    width: 100% !important;
+    height: 64px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .mobile-footer [data-name="Head"] > div:first-child {
+    width: auto !important;
+    height: 64px !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .mobile-footer [data-name="Head"] > div:first-child > div:first-child {
+    display: none !important;
+  }
+
+  .mobile-footer [data-name="Head"] > div:first-child > div:last-child {
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .mobile-footer [data-name="Head"] > div:last-child {
+    gap: 16px !important;
+  }
+
+  .mobile-footer [data-name="Group"] {
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-footer [data-name="eva\:email-outline"] {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-footer [data-name="akar-icons\:whatsapp-fill"] {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+}

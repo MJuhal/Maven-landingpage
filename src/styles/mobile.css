@@ -1,0 +1,578 @@
+/* ===== MOBILE RESPONSIVE OVERRIDES ===== */
+/* Override hardcoded Figma component sizes for screens <= 768px */
+/* Tailwind v4 uses CSS `translate` property, not `transform` for translate utilities */
+
+@media (max-width: 768px) {
+
+  /* ============================================
+     HERO SECTION (Frame → Frame31 → Frame39 → ...)
+     Structure:
+     Frame (root): div.bg-[#100c17].h-[900px].overflow-clip.relative.w-full
+       Background: absolute inset-0 (image)
+       Frame31: absolute.h-[897px].left-1/2.-translate-x-1/2.px-[56px].top-[3px].w-full
+         Frame39: flex-[1_0_0].flex-col.gap-[16px].py-[40px].w-full
+           Frame40: flex-[1_0_0].flex-col.gap-[16px].w-full
+             Frame69 (empty spacer) → HIDE
+             Frame70: flex-[1_0_0].flex-col.py-[32px].w-full
+               Card: overflow-clip.p-[32px].rounded-[16px].w-[807px]
+                 Frame14: flex-col.gap-[16px].w-full
+                   Frame67 → Frame71 (title 60px, .font-black)
+                   Card1 (glass card with description)
+                     div.size-full > div.p-[32px] > Frame15(w-[723px])
+             Frame72 ("SCROLLEAR") → HIDE
+           Frame19 (meet CTA) → HIDE
+     ============================================ */
+  .mobile-hero {
+    overflow: hidden !important;
+  }
+
+  /* NUCLEAR: constrain ALL hero children to parent width.
+     This catches w-[807px], w-[723px] and any other hardcoded width.
+     Background is excluded because it's position:absolute with inset:0. */
+  .mobile-hero * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Frame root: viewport height, hidden overflow */
+  .mobile-hero > div {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow: hidden !important;
+    max-width: 100vw !important;
+  }
+
+  /* Frame31: un-absolute, full viewport, CENTER content */
+  .mobile-hero > div > div:last-child {
+    position: relative !important;
+    height: auto !important;
+    min-height: calc(100svh - 64px) !important;
+    left: auto !important;
+    top: auto !important;
+    translate: none !important;
+    transform: none !important;
+    width: 100% !important;
+    padding: 24px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Frame39: no flex-grow, centered children */
+  .mobile-hero > div > div:last-child > div {
+    flex: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+
+  /* Frame40: no flex-grow, centered children */
+  .mobile-hero > div > div:last-child > div > div:first-child {
+    flex: none !important;
+    min-height: auto !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  /* Frame69 spacer: HIDE */
+  .mobile-hero > div > div:last-child > div > div:first-child > div:first-child {
+    display: none !important;
+  }
+
+  /* Frame70: hug content, centered, kill fixed padding */
+  .mobile-hero > div > div:last-child > div > div:first-child > div:nth-child(2) {
+    flex: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  /* Frame72 "SCROLLEAR PARA NAVEGAR": HIDE */
+  .mobile-hero > div > div:last-child > div > div:first-child > div:nth-child(3) {
+    display: none !important;
+  }
+
+  /* Frame19 CTA "meet": HIDE */
+  .mobile-hero > div > div:last-child > div > div:last-child {
+    display: none !important;
+  }
+
+  /* --- Card (w-[807px]) → full width, no padding (content has its own) --- */
+  .mobile-hero [data-name="Card"] {
+    width: 100% !important;
+    overflow: visible !important;
+    padding: clamp(12px, 4vw, 24px) !important;
+  }
+
+  /* Card inner overflow → visible (except Background) */
+  .mobile-hero .overflow-clip:not([data-name="Background"]) {
+    overflow: visible !important;
+  }
+
+  /* Background stays clipped */
+  .mobile-hero [data-name="Background"] {
+    overflow: hidden !important;
+    max-width: none !important;
+  }
+
+  /* Background img: needs to fill, exempt from max-width constraint */
+  .mobile-hero [data-name="Background"] img {
+    max-width: none !important;
+  }
+
+  /* size-full elements (Card1 inner) → auto height */
+  .mobile-hero .size-full:not([data-name="Background"]) {
+    height: auto !important;
+  }
+
+  /* --- Title (Frame71): use .font-black to target (no bracket escapes) --- */
+  .mobile-hero .font-black {
+    font-size: clamp(26px, 7.5vw, 38px) !important;
+    letter-spacing: clamp(1px, 0.4vw, 2px) !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .mobile-hero .font-black p {
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  /* --- Description text: center, normal wrap --- */
+  .mobile-hero .font-black ~ [data-name="Card"] p {
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    font-size: clamp(13px, 3.8vw, 16px) !important;
+  }
+
+  /* Center all items-start flex containers in hero */
+  .mobile-hero .items-start {
+    align-items: center !important;
+  }
+
+  /* Ensure shrink-0 elements can still shrink to fit mobile */
+  .mobile-hero .shrink-0 {
+    flex-shrink: 1 !important;
+  }
+
+  /* ============================================
+     PROCESS SECTION (Frame1)
+     Structure: Frame1 > div.flex-row > div.relative > [Background + content-div]
+     Content: div.flex > Frame43(sidebar) + Frame8(cards)
+     ============================================ */
+
+  /* Frame1 root: h-[900px] → auto */
+  .mobile-process > div {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  /* div.flex-row: → column, remove overflow-clip, auto height */
+  .mobile-process > div > div {
+    flex-direction: column !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* div.relative (wraps bg + content): auto height */
+  .mobile-process > div > div > div {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Background: stay absolute, cover full section */
+  .mobile-process [data-name="Background"] {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Background image: force cover so it fills the entire section */
+  .mobile-process [data-name="Background"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* Content wrapper: mobile padding, column on mobile */
+  .mobile-process .px-\[56px\] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mobile-process .py-\[64px\] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .mobile-process .gap-\[32px\] {
+    flex-direction: column !important;
+  }
+
+  /* size-full inside process → auto height (content wrapper) */
+  .mobile-process .size-full:not([data-name="Background"]) {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Frame43 sidebar: hide */
+  .mobile-process .flex.flex-col.items-start.justify-between {
+    display: none !important;
+  }
+
+  /* Frame8 (cards row): flex-[1_0_0] gap-[24px] h-full → column, hug */
+  .mobile-process .gap-\[24px\] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+  }
+
+  .mobile-process .h-full {
+    height: auto !important;
+  }
+
+  .mobile-process .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .mobile-process .min-h-px {
+    min-height: auto !important;
+  }
+
+  /* ---- PROCESS CARDS ---- */
+  .mobile-process .h-\[772px\] {
+    height: auto !important;
+  }
+
+  .mobile-process .w-\[408px\] {
+    width: 100% !important;
+  }
+
+  .mobile-process [data-name^="Card"] {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Image container */
+  .mobile-process [data-name="Imagenes de careds"] {
+    width: 100% !important;
+    height: 220px !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-process .h-\[412px\] {
+    height: 220px !important;
+  }
+
+  /* Image overlay: fill container */
+  .mobile-process [data-name="Imagenes de careds"] > div:first-child {
+    width: 100% !important;
+    height: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+    translate: none !important;
+    transform: none !important;
+  }
+
+  /* Card text area padding */
+  .mobile-process .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  /* Number overlays: full width */
+  .mobile-process .w-\[408px\].absolute {
+    width: 100% !important;
+  }
+
+  /* ============================================
+     SERVICES SECTION (Frame5)
+     ============================================ */
+
+  /* Root: h-[900px] → auto */
+  .mobile-services > div {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  /* div.flex-row → column, visible, auto */
+  .mobile-services > div > div {
+    flex-direction: column !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* div.relative: auto height */
+  .mobile-services > div > div > div {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Background */
+  .mobile-services [data-name="Background"] {
+    position: absolute !important;
+    inset: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Background image: force cover */
+  .mobile-services [data-name="Background"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  /* Content wrapper: padding + column */
+  .mobile-services .px-\[56px\] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mobile-services .py-\[64px\] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .mobile-services .gap-\[32px\] {
+    flex-direction: column !important;
+  }
+
+  /* size-full → auto */
+  .mobile-services .size-full:not([data-name="Background"]) {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Frame48 sidebar: hide */
+  .mobile-services .flex.flex-col.items-start.justify-between {
+    display: none !important;
+  }
+
+  /* h-full, flex-[1_0_0], min-h-px → hug */
+  .mobile-services .h-full {
+    height: auto !important;
+  }
+
+  .mobile-services .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .mobile-services .min-h-px {
+    min-height: auto !important;
+  }
+
+  /* Frame7: w-[1280px] → 100% */
+  .mobile-services .w-\[1280px\] {
+    width: 100% !important;
+  }
+
+  /* Frame10 & Frame11 (card rows): gap-[16px] → column */
+  .mobile-services .gap-\[16px\] {
+    flex-direction: column !important;
+  }
+
+  /* Service cards: full width, hug content */
+  .mobile-services [data-name="Card"] {
+    width: 100% !important;
+    flex: none !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  /* Service card inner: overflow hidden, auto height */
+  .mobile-services [data-name="Card"] > div {
+    overflow: hidden !important;
+    height: auto !important;
+  }
+
+  /* Card titles */
+  .mobile-services .text-\[32px\] {
+    font-size: 20px !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* Card padding */
+  .mobile-services .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  /* ============================================
+     CONTACT SECTION
+     ============================================ */
+
+  /* Frame79 internal: remove height/flex constraints */
+  .contact-info-wrapper .h-full {
+    height: auto !important;
+  }
+
+  .contact-info-wrapper .flex-\[1_0_0\] {
+    flex: none !important;
+    min-height: auto !important;
+  }
+
+  .contact-info-wrapper .min-h-px {
+    min-height: auto !important;
+  }
+
+  .contact-info-wrapper .size-full {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .contact-info-wrapper .overflow-clip {
+    overflow: visible !important;
+  }
+
+  /* Inner cards: full width */
+  .contact-info-wrapper .w-\[622px\] {
+    width: 100% !important;
+  }
+
+  /* "HABLÁ CON NOSOTROS" heading */
+  .contact-info-wrapper .text-\[32px\] {
+    font-size: 22px !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* Contact body text */
+  .contact-info-wrapper .text-\[20px\] {
+    font-size: 16px !important;
+  }
+
+  /* Card padding */
+  .contact-info-wrapper .p-\[32px\] {
+    padding: 20px !important;
+  }
+
+  /* WhatsApp/Email buttons: stack vertically */
+  .contact-info-wrapper .gap-\[32px\].items-start {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* ============================================
+     FOOTER SECTION
+     ============================================ */
+
+  /* Frame3 root: auto height */
+  .mobile-footer > div {
+    height: auto !important;
+    min-height: 180px !important;
+    overflow: hidden !important;
+  }
+
+  /* First inner wrapper */
+  .mobile-footer > div > div {
+    height: auto !important;
+    min-height: 180px !important;
+  }
+
+  /* Second inner wrapper */
+  .mobile-footer > div > div > div {
+    height: auto !important;
+    min-height: 180px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mobile-footer .overflow-clip {
+    overflow: hidden !important;
+  }
+
+  /* MAVEN text SVG */
+  .mobile-footer .w-\[1440px\] {
+    width: 100% !important;
+    height: 120px !important;
+  }
+
+  .mobile-footer .w-\[1345px\] {
+    width: 100% !important;
+    translate: none !important;
+  }
+
+  .mobile-footer .h-\[351px\] {
+    height: 80px !important;
+  }
+
+  .mobile-footer .h-\[425px\]:not(.mobile-footer > div) {
+    height: 120px !important;
+  }
+
+  /* Head bar */
+  .mobile-footer [data-name="Head"] {
+    position: relative !important;
+    width: 100% !important;
+    height: 64px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  /* Frame96: logo container */
+  .mobile-footer [data-name="Head"] > div:first-child {
+    width: auto !important;
+    height: 64px !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Trapezoid SVG background: HIDE */
+  .mobile-footer [data-name="Head"] > div:first-child > div:first-child {
+    display: none !important;
+  }
+
+  /* Frame97 (logo icon + text): position static */
+  .mobile-footer [data-name="Head"] > div:first-child > div:last-child {
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  /* Frame99: icons container */
+  .mobile-footer [data-name="Head"] > div:last-child {
+    gap: 16px !important;
+  }
+
+  /* Protect icon/logo sizes */
+  .mobile-footer [data-name="Group"] {
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-footer [data-name="eva\:email-outline"] {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-footer [data-name="akar-icons\:whatsapp-fill"] {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+}
