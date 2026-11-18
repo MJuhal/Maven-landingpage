@@ -24,3 +24,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Secretos y configuración local: nunca a git (regla 6)
+.claude/settings.local.json
